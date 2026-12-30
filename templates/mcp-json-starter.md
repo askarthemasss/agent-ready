@@ -1,31 +1,33 @@
 <!--
 templates/mcp-json-starter.md — annotated project MCP template.
-Copy only the fenced JSON to .mcp.json in your project's root. Replace the
-lower-case placeholders before enabling the server; this example does not
-install or run any software.
+Adapt the fenced JSON before copying it to .mcp.json in your project's root.
+This example does not install or run any software.
 -->
 
 # .mcp.json starter
 
 This example uses the real [MCP filesystem server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) for read-only access to a project's documentation directory.
+Before enabling it, verify that the executable is already installed, the pinned version supports both options, and your client resolves the example path `./docs` to the intended documentation directory.
 
 ```json
 {
   "mcpServers": {
     "filesystem": {
       "type": "stdio",
-      "command": "<command>",
-      "args": ["--read-only", "--confine-roots", "<repo-docs-path>"]
+      "command": "mcp-server-filesystem",
+      "args": ["--read-only", "--confine-roots", "./docs"]
     }
   }
 }
 ```
 
 <!--
-For <command>, use a trusted, already-installed mcp-server-filesystem executable.
-Check that your pinned server version supports the two safety flags. For
-<repo-docs-path>, substitute the absolute path to the project's docs directory,
-or a project-relative path if your client resolves it from the project root.
+The example command and path are illustrative values. For <command>, use the
+trusted, already-installed filesystem server executable; change the example
+mcp-server-filesystem if it has a different location on your machine. For
+<repo-docs-path>, replace ./docs with the absolute path to the project's docs
+directory, or a project-relative path if your client resolves it from the
+project root.
 Do not give the server access to your home directory or entire disk.
 -->
 
